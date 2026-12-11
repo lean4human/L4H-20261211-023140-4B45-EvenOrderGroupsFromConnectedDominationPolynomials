@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023140-4B45-EvenOrderGroupsFromConnectedDominationPolynomials",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every finite group $\\Gamma$ of even order admit a finite connected simple graph $G$ for which $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field of the domination polynomial $D_G$ over $\\mathbb{Q}$?",
+          "title": "Can connected graphs realize every finite group of even order via domination polynomials?",
+          "value": "This question asks how the connectivity of the graph constrains the inverse Galois problem for domination polynomials. The authors realize every even-order group of order at most six with connected graphs and identify two groups of order eight for which they leave connected realizability open."
+        },
+        "zh": {
+          "statement": "对每个偶数阶有限群 $\\Gamma$，是否都存在有限连通简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是 $G$ 的支配多项式 $D_G$ 在 $\\mathbb{Q}$ 上的分裂域。",
+          "title": "连通图的支配多项式能否实现每个偶数阶有限群？",
+          "value": "这一问题考察图的连通性如何约束支配多项式的逆伽罗瓦问题。作者给出了阶数至多为六的所有偶数阶群的连通图实现，并列出了仍待解决的两个八阶群。"
+        }
+      },
+      "source": {
+        "authors": [
+          "José Luis Cosme-Álvarez",
+          "Adrián Zenteno"
+        ],
+        "locator": "The second sentence of Question 3 in Section 5, page 15",
+        "path": "README.md",
+        "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno ask the question and prove the connected realizations through group order six in Corollary 6.2. For the domination polynomial they cite Alikhani and Peng's standard definition and acknowledge earlier dominating-set enumeration by Arocha and Llano.",
+        "revision": "9fa42838f32279e6fa67c0847212f778e75cba72",
+        "sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02"
+      },
+      "state": "preparing",
+      "target_digest": "fa2a9c54cedabdee8621163f8dd88abbf0f8ae989cd7c52fc2482c9f4b7c8961"
+    }
+  }
 }
