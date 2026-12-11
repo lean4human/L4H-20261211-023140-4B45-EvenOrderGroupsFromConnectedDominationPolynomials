@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one element group has odd order. An empty carrier cannot carry a group because the identity is an element of the carrier.",
+      "clause": "even-order-group",
+      "conclusion": "For each admitted group the proposition requires a connected graph whose full domination polynomial realizes that group.",
+      "definitions": "The size of the finite carrier is the group order. Even is applied to that natural number before the graph witness is requested.",
+      "dependencies": "Mathlib supplies Group, Fintype and Even. Relabeling the group onto a finite type transports its operations and preserves its order.",
+      "hypotheses": "Even order is the sole group hypothesis. The quantifier places the graph inside that hypothesis so its choice may depend on the group.",
+      "nonvacuity": "Groups of order two and six are in the quantified domain, and the finite type representation allows every finite group up to isomorphism.",
+      "quantifiers": "The universal quantifier ranges over a carrier equipped with group operations and a finite enumeration. Even cardinality restricts exactly the orders in Question 3.",
+      "scope_and_credit": "The phrase every such group in the second sentence refers to every finite group of even order from the first sentence of Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Connected entails a nonempty vertex type. The singleton is a connected graph and gives a linear polynomial with trivial Galois group.",
+      "clause": "connected-graph",
+      "conclusion": "The conjunction requires the graph used to define the polynomial to be connected and to realize the specified group.",
+      "definitions": "A SimpleGraph on Fin n is an undirected loopless graph. Connected imposes connectivity on this same graph witness.",
+      "dependencies": "SimpleGraph and its Connected predicate are from Mathlib. The finite labels arise from the standard finite type Fin.",
+      "hypotheses": "The paper specifies a finite simple graph in Section 4 and adds connectivity in the second sentence of Question 3.",
+      "nonvacuity": "Any finite graph can be transported along a vertex bijection to Fin n. This preserves adjacency, connectivity and the cardinalities of dominating sets.",
+      "quantifiers": "For each admissible group the two nested existentials choose a natural number and a graph on a finite vertex type of that size.",
+      "scope_and_credit": "The requirement on the witness comes from the authors’ explicit second sentence. Question 2 has an extra premise that a realization exists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set dominates. The empty vertex subset cannot dominate a nonempty graph because it supplies no neighbor for any vertex.",
+      "clause": "domination",
+      "conclusion": "The powerset filter admits exactly the dominating subsets that contribute to the paper’s coefficient counts.",
+      "definitions": "The disjunction allows a vertex in the subset directly. For every other vertex it enforces exactly the neighbor condition from Section 4.",
+      "dependencies": "The target uses Finset membership, the graph adjacency relation and classical decidability already available through Mathlib.",
+      "hypotheses": "The candidate subset is a finite set of vertices of the witness graph. The classical decision instance implements the filter without modifying the condition.",
+      "nonvacuity": "Every finite witness graph has at least its full vertex set among the subsets selected by the filter.",
+      "quantifiers": "The predicate considers each vertex of the graph and for any vertex outside the subset requires an adjacent vertex in the subset.",
+      "scope_and_credit": "Section 4 gives the ordinary dominating set convention. The paper credits the standard polynomial to Alikhani and Peng and mentions earlier counting by Arocha and Llano.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees below the domination number have no terms. The full vertex set contributes the leading term, with coefficient one.",
+      "clause": "whole-polynomial",
+      "conclusion": "The polynomial supplied to the Galois group construction includes the monomial of every dominating set and agrees with the full paper definition.",
+      "definitions": "Collecting the monomials by degree yields the paper’s coefficient in each degree, namely the number of dominating sets of that size.",
+      "dependencies": "Mathlib supplies powerset, filtering, finite sums and the indeterminate in a rational polynomial ring.",
+      "hypotheses": "The polynomial is formed over the rational field using the graph chosen for the fixed finite group. There is no restriction to irreducible polynomials.",
+      "nonvacuity": "The full vertex set is a dominating subset, so the polynomial is nonzero and its degree equals the number of vertices.",
+      "quantifiers": "The sum iterates over all subsets of the finite vertex set, selecting each dominating set once and using its cardinality as the exponent.",
+      "scope_and_credit": "The paper sometimes omits the power of the indeterminate for splitting field computations. Its only added root is zero in the rational base field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rational roots and repeated roots do not introduce further splitting field generators. The target places no irreducibility condition on the polynomial.",
+      "clause": "galois-realization",
+      "conclusion": "Nonempty of the multiplicative equivalence expresses isomorphism from the splitting field Galois group to the input group.",
+      "definitions": "Polynomial.Gal is the group of base field automorphisms of the splitting field of the full rational polynomial.",
+      "dependencies": "The Galois group and multiplicative equivalence are standard Mathlib constructions. The finite sum defines the polynomial within the target.",
+      "hypotheses": "The rational base field is fixed by the type of the polynomial. The positive even order requirement applies to the input group.",
+      "nonvacuity": "Corollary 6.2 gives actual connected witnesses for every even order type through six, so the intended witness condition is attained in the known cases.",
+      "quantifiers": "The target asks for the existence of a group isomorphism for every admissible input group at its selected connected graph.",
+      "scope_and_credit": "This is the affirmative proposition from Question 3, second sentence. The fixed nine vertex factor result addresses a different Galois group.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ee5adcb8a1906db564320776f79cb90749167c3e89541d1f8eff630d6f5a4fc8",
+  "repository": "lean4human/L4H-20261211-023140-4B45-EvenOrderGroupsFromConnectedDominationPolynomials",
+  "reviewer_operation": "site-review-iNTUd8dfFlCMZxbN_lvCXReozFqWO31paTRVTDD9LYk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Question 3 fixes the finite groups of even order, and the second sentence requires a connected realization for every such group. Sections 2 and 4 determine the rational splitting field and the polynomial obtained by counting exactly the dominating sets. The target contains the full universal implication and requires an isomorphism for its connected graph witness.",
+  "source_digest": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02",
+  "target_id": "proposition"
+}

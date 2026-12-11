@@ -24,6 +24,30 @@
           "value": "这一问题考察图的连通性如何约束支配多项式的逆伽罗瓦问题。作者给出了阶数至多为六的所有偶数阶群的连通图实现，并列出了仍待解决的两个八阶群。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group has odd order. Connectedness excludes the empty graph, and a singleton graph gives only the trivial Galois group. Rational linear factors preserve the splitting field.",
+        "correspondence": {
+          "conclusion": "The splitting field Galois group of the witness graph’s full domination polynomial over the rationals is isomorphic to the input group.",
+          "correspondence": "The graph is transported to a finite labeled vertex type. Filtering the powerset gives the paper’s dominating subsets, and taking the Galois group of the resulting sum gives the stated realization.",
+          "definitions": "Section 4 counts each dominating subset by its size. Section 2 takes the automorphisms of the splitting field that fix the rationals.",
+          "hypotheses": "The input is an arbitrary finite group of even order. The witness is required to be a finite connected simple graph.",
+          "reviewer": "site-review-iNTUd8dfFlCMZxbN_lvCXReozFqWO31paTRVTDD9LYk",
+          "scope": "The target is the positive reading of the authors’ explicitly connected second question. Corollary 6.2 establishes a finite range of orders, and Question 5 asks about two particular groups of order eight.",
+          "source_statement": "Section 5, Question 3 first asks about every finite group of even order and then asks whether every such group has a connected graph realization. The second sentence fixes the target."
+        },
+        "dependencies": "The target imports Mathlib and uses its finite sets, simple graphs, rational polynomials, splitting field automorphism groups and multiplicative equivalences.",
+        "domains": "Finite groups and finite simple graphs are taken up to isomorphism. The polynomial and its splitting field are considered over the rationals.",
+        "evidence": {
+          "audit_sha256": "bf3ec04ee96858868bc02d36fb1431be9ac5a0bcc34e37351d047a12ac3109d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ee5adcb8a1906db564320776f79cb90749167c3e89541d1f8eff630d6f5a4fc8"
+        },
+        "nonvacuity": "Finite groups of even order exist, and the complete graph on three vertices realizes the order two group in the paper. Thus both the group domain and successful connected witnesses occur.",
+        "preparer": "site-publication-9fa42838f32279e6fa67c0847212f778e75cba72",
+        "reviewer": "site-review-iNTUd8dfFlCMZxbN_lvCXReozFqWO31paTRVTDD9LYk",
+        "source_sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02",
+        "target_digest": "fa2a9c54cedabdee8621163f8dd88abbf0f8ae989cd7c52fc2482c9f4b7c8961"
+      },
       "source": {
         "authors": [
           "José Luis Cosme-Álvarez",
@@ -35,7 +59,7 @@
         "revision": "9fa42838f32279e6fa67c0847212f778e75cba72",
         "sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa2a9c54cedabdee8621163f8dd88abbf0f8ae989cd7c52fc2482c9f4b7c8961"
     }
   }
