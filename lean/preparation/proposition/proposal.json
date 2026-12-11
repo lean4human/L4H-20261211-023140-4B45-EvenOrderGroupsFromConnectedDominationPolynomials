@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every finite group $\\Gamma$ of even order admit",
+      "id": "even-order-group",
+      "lean_fragment": "  ∀ (Γ : Type) [Group Γ] [Fintype Γ],\n    Even (Fintype.card Γ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "admit a finite connected simple graph $G$ for which",
+      "id": "connected-graph",
+      "lean_fragment": "      ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        let dominates (S : Finset (Fin n)) : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n        letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)\n        let p : Polynomial ℚ :=\n          Finset.sum ((Finset.univ : Finset (Fin n)).powerset.filter dominates)\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n        G.Connected ∧ Nonempty (Polynomial.Gal p ≃* Γ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ dominates $G$ if every vertex of $V(G)\\setminus S$ has a neighbor in $S$.",
+      "id": "domination",
+      "lean_fragment": "        let dominates (S : Finset (Fin n)) : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n        letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D_G(X)=\\sum_{S\\in\\mathcal{D}(G)}X^{|S|}$, with one term for each dominating subset.",
+      "id": "whole-polynomial",
+      "lean_fragment": "        let p : Polynomial ℚ :=\n          Finset.sum ((Finset.univ : Finset (Fin n)).powerset.filter dominates)\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field of the domination polynomial $D_G$ over $\\mathbb{Q}$?",
+      "id": "galois-realization",
+      "lean_fragment": "        let p : Polynomial ℚ :=\n          Finset.sum ((Finset.univ : Finset (Fin n)).powerset.filter dominates)\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n        G.Connected ∧ Nonempty (Polynomial.Gal p ≃* Γ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9fa42838f32279e6fa67c0847212f778e75cba72",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the affirmative connected realization question for every finite group of even order. It fixes the full domination polynomial and asks for an isomorphism with the Galois group of its splitting field over the rationals.",
+      "credit": "José Luis Cosme-Álvarez and Adrián Zenteno posed the connected realization question in the second sentence of Question 3. Their Corollary 6.2 settles even group orders through six. They credit Alikhani and Peng for the standard domination polynomial and Arocha and Llano for earlier enumeration of dominating sets.",
+      "motivation": "The inverse Galois problem asks which finite groups can arise from polynomials over the rationals. This question restricts the polynomial to one obtained from a connected graph by counting its dominating vertex sets.",
+      "statement": "Does every finite group $\\Gamma$ of even order admit a finite connected simple graph $G$ for which $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$, where $L_G$ is the splitting field of the domination polynomial $D_G$ over $\\mathbb{Q}$?",
+      "title": "Can connected graphs realize every finite group of even order via domination polynomials?"
+    },
+    "zh": {
+      "contribution": "形式化目标陈述连通实现问题的肯定命题。对每个偶数阶有限群，要求存在一个有限连通简单图，其整支配多项式在有理数域上的分裂域伽罗瓦群与给定群同构。",
+      "credit": "José Luis Cosme-Álvarez 与 Adrián Zenteno 在第 3 问第二句提出连通实现问题，并在推论 6.2 解决群阶至多为六的偶数阶情形。论文将支配多项式的通行形式归功于 Alikhani 与 Peng，并提到 Arocha 与 Llano 更早的支配集计数工作。",
+      "motivation": "逆伽罗瓦问题考察哪些有限群可由有理系数多项式实现。这一子问进一步要求多项式来自连通图，由该图的支配集按大小计数得到。",
+      "statement": "对每个偶数阶有限群 $\\Gamma$，是否都存在有限连通简单图 $G$，使得 $\\operatorname{Gal}(L_G/\\mathbb{Q})\\cong\\Gamma$？这里 $L_G$ 是 $G$ 的支配多项式 $D_G$ 在 $\\mathbb{Q}$ 上的分裂域。",
+      "title": "连通图的支配多项式能否实现每个偶数阶有限群？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023140-4B45-EvenOrderGroupsFromConnectedDominationPolynomials",
+  "review_scope": {
+    "boundary_cases": "The trivial group has odd order. Connectedness excludes the empty graph, and a singleton graph gives only the trivial Galois group. Rational linear factors preserve the splitting field.",
+    "correspondence": {
+      "conclusion": "The splitting field Galois group of the witness graph’s full domination polynomial over the rationals is isomorphic to the input group.",
+      "correspondence": "The graph is transported to a finite labeled vertex type. Filtering the powerset gives the paper’s dominating subsets, and taking the Galois group of the resulting sum gives the stated realization.",
+      "definitions": "Section 4 counts each dominating subset by its size. Section 2 takes the automorphisms of the splitting field that fix the rationals.",
+      "hypotheses": "The input is an arbitrary finite group of even order. The witness is required to be a finite connected simple graph.",
+      "reviewer": "site-review-iNTUd8dfFlCMZxbN_lvCXReozFqWO31paTRVTDD9LYk",
+      "scope": "The target is the positive reading of the authors’ explicitly connected second question. Corollary 6.2 establishes a finite range of orders, and Question 5 asks about two particular groups of order eight.",
+      "source_statement": "Section 5, Question 3 first asks about every finite group of even order and then asks whether every such group has a connected graph realization. The second sentence fixes the target."
+    },
+    "dependencies": "The target imports Mathlib and uses its finite sets, simple graphs, rational polynomials, splitting field automorphism groups and multiplicative equivalences.",
+    "domains": "Finite groups and finite simple graphs are taken up to isomorphism. The polynomial and its splitting field are considered over the rationals.",
+    "nonvacuity": "Finite groups of even order exist, and the complete graph on three vertices realizes the order two group in the paper. Thus both the group domain and successful connected witnesses occur.",
+    "preparer": "site-publication-9fa42838f32279e6fa67c0847212f778e75cba72",
+    "reviewer": "site-review-iNTUd8dfFlCMZxbN_lvCXReozFqWO31paTRVTDD9LYk",
+    "source_sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02",
+    "target_digest": "fa2a9c54cedabdee8621163f8dd88abbf0f8ae989cd7c52fc2482c9f4b7c8961"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "José Luis Cosme-Álvarez",
+      "Adrián Zenteno"
+    ],
+    "locator": "The second sentence of Question 3 in Section 5, page 15",
+    "path": "README.md",
+    "prior_credit": "José Luis Cosme-Álvarez and Adrián Zenteno ask the question and prove the connected realizations through group order six in Corollary 6.2. For the domination polynomial they cite Alikhani and Peng's standard definition and acknowledge earlier dominating-set enumeration by Arocha and Llano.",
+    "revision": "9fa42838f32279e6fa67c0847212f778e75cba72",
+    "sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02"
+  },
+  "source_digest": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02",
+  "sources": {
+    "README.md": {
+      "sha256": "b27159db1fbe5760bdd59deff7589f38875cb76c90f23c3fbaf1ea5f4c29da02"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (Γ : Type) [Group Γ] [Fintype Γ],\n    Even (Fintype.card Γ) →\n      ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        let dominates (S : Finset (Fin n)) : Prop :=\n          ∀ v : Fin n, v ∈ S ∨ ∃ w ∈ S, G.Adj v w\n        letI : DecidablePred dominates := fun S => Classical.propDecidable (dominates S)\n        let p : Polynomial ℚ :=\n          Finset.sum ((Finset.univ : Finset (Fin n)).powerset.filter dominates)\n            (fun S => (Polynomial.X : Polynomial ℚ) ^ S.card)\n        G.Connected ∧ Nonempty (Polynomial.Gal p ≃* Γ)\n",
+    "state": "preparing",
+    "target_digest": "fa2a9c54cedabdee8621163f8dd88abbf0f8ae989cd7c52fc2482c9f4b7c8961"
+  },
+  "target_id": "proposition"
+}
